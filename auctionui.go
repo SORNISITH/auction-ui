@@ -38,7 +38,7 @@ type Config struct {
 	Theme    string            // "auto" (default) | "light" | "dark"
 	Scale    float64           // 1 (default), 1.25 is bigger
 	CSS      string            // ":root{--primary:#a30}"
-	Lang     string            // "en" (default) | "km"
+	Lang     string            // "en" (default) | "km" | "vi" | "zh"
 	Texts    map[string]string // {"Make a bid": "Offer"}, English text -> your text
 	LoginURL string            // "/login" (default), to sign in
 	HomeURL  string            // "/", link to the shop

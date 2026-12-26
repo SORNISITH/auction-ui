@@ -20,7 +20,7 @@ auctionapi.Config{UI: auctionui.New(auctionui.Config{Title: "Sok Auctions", BuyU
 | `Theme` | `string` | `"auto"`, `"light"`, `"dark"` |
 | `Scale` | `float64` | `1` |
 | `CSS` | `string` | none |
-| `Lang` | `string` | `"en"`, `"km"` |
+| `Lang` | `string` | `"en"`, `"km"`, `"vi"`, `"zh"` |
 | `Texts` | `map[string]string` | none; changes a text |
 | `LoginURL` | `string` | `"/login"` |
 | `HomeURL` | `string` | none; link to the shop |
