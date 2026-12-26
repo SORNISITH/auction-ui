@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{.Config.Lang}}" data-theme="{{.Config.Theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Config.Title}}</title>
+<link rel="stylesheet" href="{{.Base}}/web/auction.css">
+<style>:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
+</head>
+<body>
+<div class="page">
+<header class="top"><a href="{{.Base}}">{{.Config.Title}}</a><nav>{{if .Config.HomeURL}}<a href="{{.Config.HomeURL}}" data-t>Shop</a>{{end}}<a href="{{.Base}}/mine"{{if eq .Mode "mine"}} aria-current="page"{{end}} data-t>My auctions</a><a href="{{.Base}}/new"{{if eq .Mode "new"}} aria-current="page"{{end}} data-t>Sell something</a></nav></header>
+<p id="error" class="error" role="alert"></p>
+<p id="said" class="said" role="status"></p>
+<main hidden>
+{{if eq .Mode "list"}}
+<div class="toolbar"><h1 data-t>Open auctions</h1></div>
+<div id="tiles" class="tiles"></div>
+<p id="nothing" class="panel empty" hidden data-t>No auctions now. Look again later.</p>
+<p><button type="button" id="more" hidden data-t>Show more</button></p>
+{{else if eq .Mode "one"}}
+<div class="one">
+  <section class="panel"><div id="pic"></div></section>
+  <div>
+    <section class="panel">
+      <h1 class="ph" id="title"></h1>
+      <div class="pad form">
+        <div class="now"><div><span id="what"></span><br><b id="price"></b></div><div><span id="when"></span><br><span id="left"></span></div></div>
+        <p id="state" role="status"></p>
+        <p id="act"></p>
+        <form id="bid" class="line" hidden><label><span id="least"></span><input id="cents" type="number" step="any" required inputmode="decimal"></label><button class="main primary" data-t>Make a bid</button></form>
+        <form id="decide" class="form" hidden><label><span data-t>Note for the bidder</span><textarea id="note" rows="2" maxlength="1000"></textarea></label><div class="row"><button type="button" class="main go" id="yes" data-t>Accept this bid</button><button type="button" class="stop" id="no" data-t>Refuse</button></div></form>
+        <p><a id="link" data-t hidden>Look at the details</a></p>
+      </div>
+    </section>
+    <section class="panel"><h2 class="ph"><span data-t>Bids</span><span class="src" id="count"></span></h2><div class="pb"><table><tbody id="history"></tbody></table></div><p id="none" class="empty" data-t>No bids yet.</p></section>
+  </div>
+</div>
+{{else if eq .Mode "mine"}}
+<section class="panel"><h1 class="ph" data-t>My bids</h1><div class="pb"><table><tbody id="bidding"></tbody></table></div><p id="b_none" class="empty" hidden data-t>You made no bids yet.</p></section>
+<section class="panel"><h2 class="ph" data-t>What I sell</h2><div class="pb"><table><tbody id="selling"></tbody></table></div><p id="s_none" class="empty" hidden data-t>You sell nothing yet.</p></section>
+{{else if eq .Mode "admin"}}
+<div class="toolbar"><h1 data-t>All auctions</h1><select id="status" aria-label="Status"></select></div>
+<section class="panel"><div class="pb"><table><thead><tr><th data-t>Item</th><th data-t>Status</th><th class="num" data-t>Price</th><th class="num" data-t>Bids</th><th data-t>Ends</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p id="nothing" class="empty" hidden data-t>Nothing found.</p></section>
+{{else}}
+<section class="panel"><h1 class="ph" data-t>Sell something</h1>
+<p id="nothing" class="empty" hidden data-t>There is nothing that you can sell.</p>
+<form id="sell" class="pad form">
+  <label><span data-t>Item</span><select id="item" required></select></label>
+  <div class="two"><label><span data-t>First bid</span><input id="start" type="number" min="0" step="any" required inputmode="decimal"></label><label><span data-t>Each bid is higher by</span><input id="step" type="number" min="0" step="any" required inputmode="decimal"></label></div>
+  <label><span data-t>Secret lowest price: below it you decide yourself, empty = none</span><input id="reserve" type="number" min="0" step="any" inputmode="decimal"></label>
+  <div class="two"><label><span data-t>Starts, empty = now</span><input id="from" type="datetime-local"></label><label><span data-t>Ends</span><input id="to" type="datetime-local" required></label></div>
+  <p><button class="main primary" data-t>Start the auction</button></p>
+</form></section>
+{{end}}
+</main>
+</div>
+<script type="application/json" id="settings">{{.Settings}}</script>
+<script type="module" src="{{.Base}}/web/auction.js"></script>
+</body>
+</html>
