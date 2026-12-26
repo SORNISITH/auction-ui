@@ -13,10 +13,10 @@ import (
 func TestPages(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	r := gin.New()
-	if err := New(Config{Title: "<b>Sok", Texts: map[string]string{"Bid": "</script>"}}).Mount(r.Group("/x"), "/api/auctions", "USD"); err != nil {
+	if err := New(Config{Title: "<b>Sok", Header: "<i>My bar</i>", Texts: map[string]string{"Bid": "</script>"}}).Mount(r.Group("/x"), "/api/auctions", "USD"); err != nil {
 		t.Fatal(err)
 	}
-	for path, want := range map[string]string{"": `id="tiles"`, "/abc": `id="bid"`, "/mine": "object-fit", "/new": `id="sell"`, "/admin": `id="rows"`, "/web/auction.js": "fetch(", "/web/auction.css": ":root"} {
+	for path, want := range map[string]string{"": "<i>My bar</i>", "/abc": `id="bid"`, "/mine": "object-fit", "/new": `id="sell"`, "/admin": `id="rows"`, "/web/auction.js": "fetch(", "/web/auction.css": ":root"} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", "/x/auctions"+path, nil))
 		if body := w.Body.String(); w.Code != 200 || !strings.Contains(body, want) || strings.Contains(body, "<b>Sok") || strings.Contains(body, `"</script>`) {

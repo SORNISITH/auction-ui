@@ -15,6 +15,7 @@ auctionapi.Config{UI: auctionui.New(auctionui.Config{Title: "Sok Auctions", BuyU
 | Field | Type | Default |
 | --- | --- | --- |
 | `Prefix` | `string` | `"/auctions"` |
+| `Header` | `template.HTML` | none; `storefrontui.Header(config)`: your own bar with logo and links |
 | `Title` | `string` | `"Auctions"` |
 | `Theme` | `string` | `"auto"`, `"light"`, `"dark"` |
 | `Scale` | `float64` | `1` |

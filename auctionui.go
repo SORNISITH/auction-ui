@@ -34,6 +34,7 @@ var pageTemplate = template.Must(template.ParseFS(web, "web/page.html"))
 type Config struct {
 	Prefix   string            // "/auctions" (default)
 	Title    string            // "Auctions" (default)
+	Header   template.HTML     // storefrontui.Header(config), your own bar on top; "" -> one line with the title
 	Theme    string            // "auto" (default) | "light" | "dark"
 	Scale    float64           // 1 (default), 1.25 is bigger
 	CSS      string            // ":root{--primary:#a30}"

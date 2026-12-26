@@ -7,6 +7,7 @@
 <style>{{.Sheet}}:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
 </head>
 <body>
+{{.Config.Header}}
 <div class="page">
 <header class="top"><a href="{{.Base}}">{{.Config.Title}}</a><nav>{{if .Config.HomeURL}}<a href="{{.Config.HomeURL}}" data-t>Shop</a>{{end}}<a href="{{.Base}}/mine"{{if eq .Mode "mine"}} aria-current="page"{{end}} data-t>My auctions</a><a href="{{.Base}}/new"{{if eq .Mode "new"}} aria-current="page"{{end}} data-t>Sell something</a></nav></header>
 <p id="error" class="error" role="alert"></p>
