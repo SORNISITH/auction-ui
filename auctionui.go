@@ -23,6 +23,11 @@ import (
 //go:embed web
 var web embed.FS
 
+// sheet [Private]: in every page, Firefox shows a page without style while it waits for a file.
+//
+//go:embed web/auction.css
+var sheet string
+
 var pageTemplate = template.Must(template.ParseFS(web, "web/page.html"))
 
 // Config [Public]: settings of the pages.
@@ -83,7 +88,7 @@ func (m *Module) Mount(router gin.IRouter, api, currency string) error {
 	for path, mode := range map[string]string{"": "list", "/:id": "one", "/mine": "mine", "/new": "new", "/admin": "admin"} {
 		var page bytes.Buffer
 		if err := pageTemplate.Execute(&page, map[string]any{
-			"Config": c, "CSS": template.CSS(c.CSS), "Mode": mode, "Base": base + c.Prefix,
+			"Config": c, "Sheet": template.CSS(sheet), "CSS": template.CSS(c.CSS), "Mode": mode, "Base": base + c.Prefix,
 			"Settings": map[string]any{"mode": mode, "api": base + api, "base": base + c.Prefix, "login": c.LoginURL, "lang": c.Lang, "texts": texts, "currency": currency, "buy": c.BuyURL, "files": c.Files},
 		}); err != nil {
 			return fmt.Errorf("auction-ui: %w", err)
