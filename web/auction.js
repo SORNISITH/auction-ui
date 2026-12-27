@@ -115,7 +115,7 @@ const views = {
         expired: "The winner did not buy in time.",
         cancelled: "This auction was stopped.",
       }[a.status]
-      $("state").textContent = [t(text), a.status == "open" && reserve && t(reserve), a.until && t("Until") + " " + date(a.until), a.note].filter(Boolean).join(" ")
+      $("state").textContent = [t(text), a.status == "open" && reserve && t(reserve), a.extra && t(`A bid in the last ${a.extra} minutes adds ${a.extra} minutes.`), a.until && t("Until") + " " + date(a.until), a.note].filter(Boolean).join(" ")
       const next = JSON.stringify([a.status, a.leading, a.mine, a.bids, waits])
       if (next == drawn) return
       drawn = next

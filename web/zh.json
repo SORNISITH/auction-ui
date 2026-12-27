@@ -53,6 +53,7 @@
   "You": "您",
   "Bidder": "出价人",
   "Bid": "出价",
+  "A bid in the last # minutes adds # minutes.": "最后 # 分钟内出价会延长 # 分钟。",
   "You cannot take a bid back.": "出价后不能撤回。",
   "Refuse the highest bid?": "拒绝最高出价？",
   "Highest bid is yours": "您的出价最高",
