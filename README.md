@@ -1,5 +1,7 @@
 # auction-ui: Pages for auction-api
 
+**[Example](https://sornisith.github.io/example/auction-ui)**
+
 Pages to bid, to sell and to see what you won, with a clock that counts down. The staff has a list of all auctions. English and Khmer.
 
 ![Open auctions](screenshot.png)
