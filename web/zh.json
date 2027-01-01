@@ -1,5 +1,5 @@
 {
-  "Shop": "商店",
+  "Shop": "店铺",
   "My auctions": "我的拍卖",
   "Sell something": "出售物品",
   "Open auctions": "进行中的拍卖",
@@ -29,7 +29,7 @@
   "Secret lowest price: below it you decide yourself, empty = none": "秘密底价：低于此价由您决定，留空 = 无",
   "Starts, empty = now": "开始时间，留空 = 现在",
   "Start the auction": "开始拍卖",
-  "Open": "营业中",
+  "Open": "进行中",
   "Over": "已结束",
   "The seller decides": "由卖家决定",
   "Won": "已赢得",
