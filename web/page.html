@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Config.Title}}</title>
 <style>{{.Sheet}}:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
+<link rel="expect" href="#all" blocking="render">
 </head>
 <body>
 {{.Config.Header}}
@@ -57,5 +58,5 @@
 </div>
 <script type="application/json" id="settings">{{.Settings}}</script>
 <script type="module" src="{{.Base}}/web/auction.js"></script>
-</body>
+<i id="all" hidden></i></body>
 </html>
