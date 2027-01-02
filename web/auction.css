@@ -41,3 +41,4 @@ dialog{border:0;border-left:1px solid var(--line);color:inherit;background:var(-
 /* "?" opens the explanation of a title or field */
 .q,.desk main .q{position:relative;flex:none;display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;min-height:0;margin:0 .35rem;padding:0;border:1px solid var(--muted);border-radius:50%;background:none;color:var(--muted);font:700 .85rem/1 sans-serif;vertical-align:middle;cursor:pointer}.q::after{content:"";position:absolute;inset:-.65rem}.q:hover{color:var(--panel);background:var(--text)}
 .tip{max-width:min(26rem,calc(100vw - 2rem));padding:1rem 1.3rem;border:1px solid var(--line);background:var(--panel);color:var(--text);box-shadow:0 .5rem 2rem #0005;font-size:1rem;font-weight:400;line-height:1.55;text-align:left;text-transform:none}.tip::backdrop{background:#0003}.tip :is(p,ol){margin:.3rem 0}.tip ol{padding-left:1.2rem}
+.panel:has(>#pic:empty){display:none}.one:has(#pic:empty){grid-template-columns:minmax(0,1fr)}

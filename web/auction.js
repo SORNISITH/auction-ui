@@ -50,7 +50,7 @@ const go = (text, href, name) => { const a = make("a", text, name); a.href = hre
 const date = (at) => new Date(at).toLocaleString(S.lang, { dateStyle: "medium", timeStyle: "short" })
 const page = (id) => S.base + "/" + encodeURIComponent(id)
 const picture = (a, width) => {
-  if (!a.image) return make("span", [...(a.title || "?")][0].toUpperCase(), "pic")
+  if (!a.image) return ""
   const img = make("img", null, "pic")
   img.src = S.files && a.image.startsWith(S.files + "/") ? a.image + "?w=" + width : a.image
   img.alt = ""; img.loading = "lazy"
