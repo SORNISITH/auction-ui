@@ -26,7 +26,6 @@
   "There is nothing that you can sell.": "您没有可以出售的物品。",
   "First bid": "起拍价",
   "Each bid is higher by": "每次加价",
-  "Secret lowest price: below it you decide yourself, empty = none": "秘密底价：低于此价由您决定，留空 = 无",
   "Starts, empty = now": "开始时间，留空 = 现在",
   "Start the auction": "开始拍卖",
   "Open": "进行中",
@@ -84,5 +83,8 @@
   "this auction is over": "这场拍卖已结束",
   "this auction does not exist": "这场拍卖不存在",
   "wrong price": "价格不正确",
-  "the end must be after the start, and not too far away": "结束时间必须晚于开始时间，并且不能太远"
+  "the end must be after the start, and not too far away": "结束时间必须晚于开始时间，并且不能太远",
+  "Help": "帮助",
+  "Secret lowest price": "保密底价",
+  "Nobody sees this price. Below it you decide yourself. Leave it empty if you do not need it.": "没有人能看到此价格。出价低于它时由您决定。不需要可留空。"
 }

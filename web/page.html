@@ -49,7 +49,7 @@
 <form id="sell" class="pad form">
   <label><span data-t>Item</span><select id="item" required></select></label>
   <div class="two"><label><span data-t>First bid</span><input id="start" type="number" min="0" step="any" required inputmode="decimal"></label><label><span data-t>Each bid is higher by</span><input id="step" type="number" min="0" step="any" required inputmode="decimal"></label></div>
-  <label><span data-t>Secret lowest price: below it you decide yourself, empty = none</span><input id="reserve" type="number" min="0" step="any" inputmode="decimal"></label>
+  <label><span><b data-t>Secret lowest price</b> <button type="button" class="q" popovertarget="t_low" aria-label="Help">?</button></span><input id="reserve" type="number" min="0" step="any" inputmode="decimal"></label><div id="t_low" class="tip" popover data-t>Nobody sees this price. Below it you decide yourself. Leave it empty if you do not need it.</div>
   <div class="two"><label><span data-t>Starts, empty = now</span><input id="from" type="datetime-local"></label><label><span data-t>Ends</span><input id="to" type="datetime-local" required></label></div>
   <p><button class="main primary" data-t>Start the auction</button></p>
 </form></section>

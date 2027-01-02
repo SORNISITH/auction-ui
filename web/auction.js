@@ -7,6 +7,7 @@ const t = (text) => {
   return found ? found.replace(/#/g, () => numbers.shift()) : text
 }
 for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.textContent)
+for (const e of document.querySelectorAll(".q")) e.ariaLabel = t(e.ariaLabel)
 const make = (tag, text, name) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (name) e.className = name; return e }
 const say = (message) => { const e = document.querySelector("dialog[open] .error") || $("error"); e.textContent = message ? t(message) : ""; if (message) e.scrollIntoView({ block: "center" }) }
 
